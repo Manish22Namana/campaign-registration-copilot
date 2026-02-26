@@ -1,0 +1,16 @@
+{
+  "intake": {
+    "missing_fields": [],
+    "normalized_ein": "12-3456789",
+    "findings": []
+  },
+  "compliance": {
+    "risk_score": 0,
+    "approval_probability": 0.99,
+    "likely_rejection_codes": [],
+    "pre_submission_ready": true,
+    "rewritten_campaign_description": "Acme Home Services LLC sends Marketing SMS only to users who explicitly opt in via Website checkout consent checkbox (unchecked by default). Messages are limited to Promotional offers and seasonal service reminders for existing customers who opted in online.. Recipients can request help anytime and opt out by replying STOP.",
+    "suggestions": [],
+    "llm_agent_summary": null
+  }
+}

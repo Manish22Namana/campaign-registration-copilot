@@ -1,0 +1,34 @@
+{
+  "brand": {
+    "legal_company_name": "Acme Home Services LLC",
+    "display_name": "Acme Home",
+    "ein": "123456789",
+    "website": "https://www.acmehome.example",
+    "vertical": "Home Services",
+    "contact_email": "compliance@acmehome.example",
+    "contact_phone": "+1-415-555-0101",
+    "street_address": "100 Main Street",
+    "city": "San Francisco",
+    "state": "CA",
+    "postal_code": "94105",
+    "country": "US",
+    "privacy_policy_url": "https://www.acmehome.example/privacy",
+    "terms_url": "https://www.acmehome.example/terms"
+  },
+  "campaign": {
+    "use_case": "Marketing",
+    "campaign_description": "Promotional offers and seasonal service reminders for existing customers who opted in online.",
+    "call_to_action": "Customers opt in by checking the SMS consent checkbox on checkout form. Terms and privacy are linked on the form.",
+    "opt_in_workflow": "Website checkout consent checkbox (unchecked by default)",
+    "sample_messages": [
+      "Acme Home: Spring HVAC tune-up is 15% off this week. Reply STOP to opt out.",
+      "Acme Home: Book now at https://www.acmehome.example/spring-help Reply HELP for help, STOP to stop."
+    ],
+    "help_message": "Reply HELP for support or email support@acmehome.example",
+    "opt_out_message": "Reply STOP to unsubscribe",
+    "includes_embedded_links": true,
+    "includes_embedded_phone": false,
+    "direct_lending": false,
+    "age_gated": false
+  }
+}
