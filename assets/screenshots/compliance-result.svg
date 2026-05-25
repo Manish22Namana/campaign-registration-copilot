@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="900" viewBox="0 0 1440 900">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#1e293b"/>
+    </linearGradient>
+  </defs>
+  <rect width="1440" height="900" fill="url(#bg)"/>
+  <rect x="80" y="70" rx="20" ry="20" width="1280" height="760" fill="#f8fafc"/>
+
+  <text x="120" y="135" fill="#0f172a" font-family="Arial, sans-serif" font-size="34" font-weight="700">Compliance Output</text>
+
+  <rect x="120" y="170" rx="14" ry="14" width="210" height="44" fill="#e2e8f0"/>
+  <text x="150" y="198" fill="#0f172a" font-family="Arial, sans-serif" font-size="18">Risk: 35 / 100</text>
+
+  <rect x="345" y="170" rx="14" ry="14" width="250" height="44" fill="#e2e8f0"/>
+  <text x="373" y="198" fill="#0f172a" font-family="Arial, sans-serif" font-size="18">Approval: 0.695</text>
+
+  <rect x="610" y="170" rx="14" ry="14" width="210" height="44" fill="#fee2e2"/>
+  <text x="642" y="198" fill="#7f1d1d" font-family="Arial, sans-serif" font-size="18">Ready: False</text>
+
+  <rect x="120" y="235" rx="12" ry="12" width="1220" height="112" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="145" y="268" fill="#0f172a" font-family="Arial, sans-serif" font-size="20" font-weight="700">Suggested Description Rewrite</text>
+  <text x="145" y="300" fill="#334155" font-family="Arial, sans-serif" font-size="16">Acme sends marketing SMS only to opted-in users. Help/STOP and policy links are disclosed.</text>
+
+  <rect x="120" y="365" rx="12" ry="12" width="1220" height="190" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="145" y="398" fill="#0f172a" font-family="Arial, sans-serif" font-size="20" font-weight="700">Correction Suggestions</text>
+  <text x="145" y="430" fill="#7f1d1d" font-family="Arial, sans-serif" font-size="17">1. BLOCKER: Publish reachable Privacy Policy URL (HTTP 200)</text>
+  <text x="145" y="460" fill="#7f1d1d" font-family="Arial, sans-serif" font-size="17">2. BLOCKER: Publish reachable Terms URL (HTTP 200)</text>
+  <text x="145" y="490" fill="#334155" font-family="Arial, sans-serif" font-size="17">3. Advisory: Expand campaign description specificity</text>
+
+  <rect x="120" y="575" rx="12" ry="12" width="1220" height="210" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="145" y="608" fill="#0f172a" font-family="Arial, sans-serif" font-size="20" font-weight="700">Validation Findings</text>
+  <text x="145" y="640" fill="#334155" font-family="Arial, sans-serif" font-size="16">HIGH · PRIVACY_URL_UNREACHABLE · Could not reach privacy policy URL</text>
+  <text x="145" y="668" fill="#334155" font-family="Arial, sans-serif" font-size="16">HIGH · TERMS_URL_UNREACHABLE · Could not reach terms URL</text>
+  <text x="145" y="696" fill="#334155" font-family="Arial, sans-serif" font-size="16">MEDIUM · VAGUE_CAMPAIGN_DESCRIPTION · Clarify sender, recipient, and purpose</text>
+</svg>

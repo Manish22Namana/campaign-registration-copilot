@@ -1,111 +1,135 @@
-# Campaign Compliance AI Agent (Phase 1)
+# Campaign Registration Co-Pilot (Phase 1)
 
-Phase 1 implements a **Campaign Registration Co-Pilot** with two components:
+An agentic 10DLC campaign compliance assistant built with a CrewAI-style workflow.
 
-- Intake Agent: collects and validates required brand + campaign fields.
-- Compliance Intelligence Agent: predicts approval risk and suggests corrections before submission.
+This project implements phase 1 of your Campaign Compliance AI Agent:
+- Intake Agent
+- Compliance Intelligence Agent
 
-This version intentionally stops before API submission and monitoring loops.
+It validates brand/campaign registration inputs, checks website/policy links, predicts approval risk, and returns correction suggestions before submission.
 
-## What is implemented
+## App Description
 
-- Structured intake schema for brand + campaign data
-- Rule checks mapped to known 10DLC rejection patterns
-- Risk scoring + approval probability estimate
-- Prioritized correction suggestions (blocking vs advisory)
-- Campaign description rewrite for stronger approval posture
-- Optional CrewAI two-agent orchestration on top of deterministic checks
+`Campaign Registration Co-Pilot` helps compliance and telecom teams reduce 10DLC registration rejections by catching issues early.
 
-## Sources encoded in rule engine
+Core capabilities in this phase:
+- Collect and validate required brand + campaign fields
+- Detect common carrier/TCR rejection patterns (DCA2-style issues)
+- Validate website, privacy policy, and terms links for reachability/content signals
+- Estimate approval likelihood and risk score
+- Recommend prioritized pre-submission corrections
+- Rewrite campaign description into a clearer approval-friendly version
 
-- [Bandwidth 10DLC registration/import guide](https://www.bandwidth.com/support/en/articles/12823081-how-to-register-or-import-a-10dlc-campaign)
-- [Bandwidth common campaign rejections](https://www.bandwidth.com/support/en/articles/15038814-10dlc-registration-common-campaign-rejections)
-- [TCR campaign object guide](https://developer.campaignregistry.com/cadp/the-campaign-object)
-- [TCR quick start guide](https://developer.campaignregistry.com/cadp/quick-start-guide)
+## Screenshots
 
-## Project structure
+### Intake Form
+![Intake Form](assets/screenshots/intake-form.svg)
 
-- `src/campaign_copilot/models.py`: intake/report schemas
-- `src/campaign_copilot/validators.py`: deterministic rule checks
-- `src/campaign_copilot/scoring.py`: risk + suggestions + rewrite
-- `src/campaign_copilot/workflow.py`: phase-1 orchestration + CrewAI agents
-- `src/campaign_copilot/run_phase1.py`: CLI entry point
-- `tests/test_phase1.py`: unit tests
+### Compliance Result
+![Compliance Result](assets/screenshots/compliance-result.svg)
 
-## Run
+## Architecture (Phase 1)
+
+- `Intake Agent`
+  - Structured input collection (CLI chat + Web form)
+  - Required field validation (brand/campaign)
+  - EIN and URL sanity checks
+
+- `Compliance Intelligence Agent`
+  - Rule-based compliance checks mapped to rejection risks
+  - Website compliance verification (website/privacy/terms)
+  - Risk scoring + approval probability
+  - Correction suggestions + rewritten campaign summary
+
+## Project Structure
+
+- `src/campaign_copilot/models.py` - Intake and result models
+- `src/campaign_copilot/validators.py` - Main validation engine
+- `src/campaign_copilot/website_checks.py` - Live URL/policy compliance checks
+- `src/campaign_copilot/scoring.py` - Risk and suggestion scoring
+- `src/campaign_copilot/workflow.py` - Phase-1 orchestration
+- `src/campaign_copilot/run_phase1.py` - CLI entrypoint
+- `src/campaign_copilot/web_app.py` - Local web interface
+- `tests/` - Unit tests
+
+## Quick Start
 
 ```bash
-python -m venv .venv
+cd /Users/manishnamana/Documents/Campaign
+python3 -m venv .venv
 source .venv/bin/activate
 pip install -e .
-python -m campaign_copilot.run_phase1 --input examples/sample_input.json
 ```
 
-Save full report JSON:
+## Run (CLI)
 
 ```bash
-python -m campaign_copilot.run_phase1 \
+PYTHONPATH=src python3 -m campaign_copilot.run_phase1 \
   --input examples/sample_input.json \
-  --output phase1_report.json
+  --disable-crewai
 ```
 
-Force CrewAI run (requires model/API setup):
+Save full output report:
 
 ```bash
-python -m campaign_copilot.run_phase1 --input examples/sample_input.json --force-crewai
+PYTHONPATH=src python3 -m campaign_copilot.run_phase1 \
+  --input examples/sample_input.json \
+  --output phase1_report.json \
+  --disable-crewai
 ```
 
-Disable CrewAI and use deterministic engine only:
+## Run (Interactive Chat Intake)
 
 ```bash
-python -m campaign_copilot.run_phase1 --input examples/sample_input.json --disable-crewai
+PYTHONPATH=src python3 -m campaign_copilot.run_phase1 \
+  --chat-intake \
+  --disable-crewai
 ```
 
-Disable live website validation (offline mode):
+## Run (Web App)
 
 ```bash
-python -m campaign_copilot.run_phase1 \
+PYTHONPATH=src python3 -m campaign_copilot.web_app --host 127.0.0.1 --port 8787
+```
+
+Open: [http://127.0.0.1:8787](http://127.0.0.1:8787)
+
+## Website Compliance Checks
+
+By default, the validator visits:
+- Brand website
+- Privacy policy URL
+- Terms URL
+
+It checks:
+- Link reachability/status
+- Domain consistency
+- Presence of policy/terms content signals
+- Basic messaging disclosure signals for SMS compliance
+
+Disable live link checks (offline mode):
+
+```bash
+PYTHONPATH=src python3 -m campaign_copilot.run_phase1 \
   --input examples/sample_input.json \
   --disable-crewai \
   --skip-website-link-check
 ```
 
-Interactive chat-style intake:
+## Security Notes
+
+- No API keys are stored in this repository.
+- Use `.env` locally only (ignored by git).
+- `.env.example` is safe and contains placeholders.
+
+## Tests
 
 ```bash
-python -m campaign_copilot.run_phase1 --chat-intake --disable-crewai
+PYTHONPATH=src python3 -m unittest discover -s tests -v
 ```
 
-Save the intake payload collected from chat:
+## References
 
-```bash
-python -m campaign_copilot.run_phase1 \
-  --chat-intake \
-  --save-intake intake_payload.json \
-  --output phase1_report.json \
-  --disable-crewai
-```
-
-Browser UI (form-based intake):
-
-```bash
-PYTHONPATH=src python3 -m campaign_copilot.web_app --port 8787
-```
-
-Then open [http://127.0.0.1:8787](http://127.0.0.1:8787), enter brand/campaign values, and click `Analyze Compliance`.
-
-By default, the validator will visit your `website`, `privacy policy`, and `terms` links and check they are reachable and policy pages include expected compliance disclosures. Use `--skip-website-link-check` in CLI or web app startup if you need offline behavior.
-
-## Input schema (summary)
-
-Top-level JSON:
-
-- `brand`: legal identity + contact + website + terms/privacy
-- `campaign`: use case + description + CTA + opt-in workflow + sample messages
-
-Use `examples/sample_input.json` as a template.
-
-## Next phases (not yet implemented)
-
-- Submission agent (TCR API + CSP integrations)
-- Monitoring/self-healing loop (vetting drops, feedback, spam signals)
+- [Bandwidth 10DLC Registration/Import Guide](https://www.bandwidth.com/support/en/articles/12823081-how-to-register-or-import-a-10dlc-campaign)
+- [Bandwidth Common Campaign Rejections](https://www.bandwidth.com/support/en/articles/15038814-10dlc-registration-common-campaign-rejections)
+- [The Campaign Registry](https://www.campaignregistry.com/)
